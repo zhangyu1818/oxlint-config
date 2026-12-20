@@ -30,10 +30,12 @@ function createFileContent(
   return lines.join('\n')
 }
 
-function createJavaScriptModule(totalLines: number) {
+const blockCommentHeader = ['/*', ' * Fixture header', '', '', '', ' */']
+
+function createJavaScriptModule(codeLineCount: number, header: string[] = []) {
   return createFileContent(
-    totalLines,
-    [],
+    codeLineCount + header.length,
+    header,
     (index) => {
       const value = index + 1
       return `export const value${value} = ${value}`
@@ -166,6 +168,28 @@ describe('max-lines defaults', () => {
       directory,
       'src/invalid.js',
       createJavaScriptModule(301),
+    )
+
+    await expectLintPass(directory, configFile, validFile)
+
+    const failure = await expectLintFailure(directory, configFile, invalidFile)
+    const output = `${failure.stdout ?? ''}${failure.stderr ?? ''}${failure.message}`
+
+    expect(output).toContain('max-lines')
+  })
+
+  it('counts each line once when a block comment contains blank lines', async () => {
+    const directory = await createTempWorkspace()
+    const configFile = await createTempConfig(directory)
+    const validFile = await writeTempFile(
+      directory,
+      'src/valid-with-comment.js',
+      createJavaScriptModule(300, blockCommentHeader),
+    )
+    const invalidFile = await writeTempFile(
+      directory,
+      'src/invalid-with-comment.js',
+      createJavaScriptModule(301, blockCommentHeader),
     )
 
     await expectLintPass(directory, configFile, validFile)

@@ -1,0 +1,5 @@
+[
+  { "ruleId": "jsx-a11y/alt-text" },
+  { "ruleId": "jsx-a11y/aria-proptypes" },
+  { "ruleId": "jsx-a11y/no-noninteractive-tabindex" }
+]
