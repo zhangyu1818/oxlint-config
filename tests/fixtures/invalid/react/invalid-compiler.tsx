@@ -13,3 +13,9 @@ export const StateInEffect = () => {
 
   return <div>{count}</div>
 }
+
+export const StaticComponent = ({ label }) => {
+  const Item = () => <li>{label}</li>
+
+  return <Item />
+}

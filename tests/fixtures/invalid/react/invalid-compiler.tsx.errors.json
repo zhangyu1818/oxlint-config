@@ -1,4 +1,5 @@
 [
   { "ruleId": "react/purity" },
-  { "ruleId": "react/set-state-in-effect" }
+  { "ruleId": "react/set-state-in-effect" },
+  { "ruleId": "react/static-components" }
 ]
